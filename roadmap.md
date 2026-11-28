@@ -8,7 +8,7 @@ Three parts: what comes next, what each release added (newest first), and what's
 
 A new session starts here. Read `CLAUDE.md` (the brief) first; the handbook in eurth-org/eurth-style wins on everything shared (`node_modules/@eurth/style/HANDBOOK.md`). **The handbook changes: read its roadmap for what is new since the version in `package-lock.json`** (`node_modules/@eurth/style/roadmap.md`); the nightly run moves this repository to each new 1.x by itself. Astro needs Node 22.23 or newer. On Stijn's machine that is a Homebrew one: `export PATH=/opt/homebrew/opt/node@24/bin:$PATH` (on 22 November 2026 Homebrew's Node 26 would not start, for want of a library, until it is reinstalled).
 
-**Done and pushed** (24 November 2026, on @eurth/style 1.11.0: `npm run check`, `npm run build`, `npm test`: 254 tests green, the handbook's shared suites among them, with 1.11.0's checks that a tool has taken on the shared parts; `npm run smoke`: all good in real Chrome, offline included; `npm run launch-check`: passes. `npm run axe` last ran here on 22 November: no findings on 372 pages in both themes; CI runs it on every push):
+**Done and pushed** (28 November 2026, on @eurth/style 1.11.0: `npm run check`, `npm run build`, `npm test`: 254 tests green, the handbook's shared suites among them, with 1.11.0's checks that a tool has taken on the shared parts; `npm run smoke`: all good in real Chrome, offline included; `npm run launch-check`: passes. `npm run axe` last ran here on 22 November: no findings on 372 pages in both themes; CI runs it, and Lighthouse, on every push, and was green on 24 November's commit):
 
 - The repo, the brief as `CLAUDE.md`, the licence, the README and the plan (approved by Stijn on 14 November 2026).
 - **The logic** in `src/prompts/`, plain TypeScript. The README's table says which file holds what.
@@ -24,12 +24,16 @@ A new session starts here. Read `CLAUDE.md` (the brief) first; the handbook in e
 - **Settled with Stijn on 15 November:** the guide's invented names (Tesmar, Port Halden, Orrin) stand; "world" is spelt the ordinary way; the site has no glossary and no profile buttons, and its start page's title drops the pattern's "maker". Good prompts stands where templates or examples would.
 - **Settled with Stijn on 24 November:** the mark is a calendar leaf, and stays. The yurt stands in the middle of the leaf, not to the left of it (it had been moved aside to make room for the turned corner; the corner is now smaller instead). A test keeps it there.
 
+- **The handbook, read again from first to last on 28 November** (1.11.0; the copy on eurth-style's `main` is the same), and the site held against each rule. The build's setup and the three workflows match the starter's; the deploy secret reaches this repository; `LAUNCH_AT`, `tools.json` and the launch workflow's cron agree on 22 December. Every page has its own title, description, sharing image and structured data; the built text has no American spellings, emoji or ISO dates in prose; the tool's own styles use tokens only. One thing changed: the Random button's (never shown) question now says "prompt", not "design". Three points go to Foundations: see Next.
+- **The launch, rehearsed on 28 November** as the launch workflow runs it (`EURTH_BUILD_TIME`, `EURTH_SKIP_ADOPTION`): the door (22 December: prompt 356, no GitHub links, and the two tools whose doors open later, Wiki and Card, nowhere on the page), 25 December (the GitHub link appears), 1 January 2027 (prompt 1) and 29 February 2028 (prompt 366). Build and tests pass each time.
+
 **Waiting on Stijn:** nothing blocks. One thing to look at when there is a moment: the three written pages as they now look.
 
 **Not checked yet:**
 
-- **CI on the newest commit.** The run takes some twenty-six minutes (it passed on 22 November's commit, Lighthouse included); look at it before trusting the next nightly run.
-- **Safari and Firefox.** Everything was looked at in Chrome. The WebP button names its file for what the browser really made (Safari hands back a PNG), by the suite's helper; nobody has pressed it in Safari.
+- **Safari, by eye.** On 28 November the site was driven in Safari 27.2 on this Mac: the page turn runs, "Another prompt", the themes, the forum link, the exports, Back and the service worker all work, and nothing is stored. Its look could not be judged there, because the Dark Reader extension repaints every page. Safari can't make WebP; the suite's helper names the file `.png` and says so, but nobody has pressed the button there.
+- **Firefox, by hand.** Firefox 160 draws the prompt page and the guide as Chrome does (headless screenshots, 28 November). Nothing was clicked in it.
+- **A phone.** Looked at only as a narrow window in Chrome (375 px). No iPhone simulator on this Mac (it needs the full Xcode).
 
 ## Decisions (say if any is wrong)
 
@@ -44,6 +48,7 @@ A new session starts here. Read `CLAUDE.md` (the brief) first; the handbook in e
 - **Sharing images only for approved prompts.** A prompt waiting for review uses the site's own sharing image until its words are settled.
 - **While the bank is unfinished**, a day with no prompt shows the next day's that has one. That can only be seen before launch: the launch gate needs all 366.
 - **The days were shuffled once, on 15 November 2026**, at Stijn's word, after all 366 were reviewed. The mock-up's five (10 to 14 December), batch 1 (22 December to 20 January) and the leap day's prompt stayed where they were; the other 330 were dealt out at random under the rules: no theme on two days running, every theme at least three times a month, and no theme away for more than two weeks (the longest wait is 13 days). **A prompt's number is its address: after launch it must never move.** Change a prompt's words if need be, never its number.
+- **The theme in a link has no version number.** The handbook asks for a design's link to carry a version. A prompt has no design: its address is its number (`/p/348/`), which never moves, and the only other thing in a link is `?theme=economy`, one of eight fixed words. A word this site doesn't know is read as "any theme", so an old link always opens. Say if you'd rather it carried a version all the same.
 - **The leap day's prompt** (366) asks about something that happens once every four years.
 - **The mark is a calendar leaf.** The handbook (since 1.8.0) asks every tool for a mark of its own with the yurt in it. This one is drawn in code from four plain shapes in the suite's colours; the yurt is the suite's own drawing, placed and sized as a whole, in the middle of the leaf. A test fails if its paths ever differ from the package's, or if it leaves the middle.
 - **Export is Markdown, wikitext and plain text.** Markdown is what the forum takes; wikitext is a section for the nation's page on IIWiki; plain text is for anywhere else. Each carries the prompt as a quotation and its link, under the nation's name once the writer has typed it. The name is written so it can't turn into markup.
@@ -57,7 +62,12 @@ In order:
 
 1. **The accessibility check takes long** with 372 pages: `eurth-axe` reads every one in both themes (about 20 minutes in CI). The prompt pages differ only in their words, so ask Foundations for a way to check a sample of a set of like pages (a change to @eurth/style, not to this repository's workflows).
 2. **Stijn's eye** on the written pages and the page turn at full speed; change what he says.
-3. **Launch:** 21 December 2026, 22:30 UTC, by the launch workflow. If it hasn't started by 22:45 UTC, start it by hand. It needs the organisation's `CLOUDFLARE_API_TOKEN`. Afterwards: delete `.github/workflows/launch.yml`, submit the sitemap in Search Console, add Prompts to status.eurth.org, tag 1.0.0 and write the release's section below.
+3. **Three more points for Foundations** (@eurth/style), none of which holds up the door:
+   - *A forum title of its own from the share window.* The share window's "Eurth forum" link takes the same title as Reddit and the others: the bare prompt, until the writer has typed a nation. The forum allows a title only once, so the second person to share a prompt that way must change the title by hand. "Answer on the Eurth forum" is not affected: it asks for the nation first. Ask for a `forumTitle` on `ShareButtons`.
+   - *Dark Reader.* Visitors with that extension get every page repainted, though the site has a Night theme of its own. A `<meta name="darkreader-lock">` in the shell's head would stop it, for every tool.
+   - *The Random button's question* is in every page's HTML even where `guard` is always false, and its heading's id counts up across pages as they are built.
+4. **Issue 1 in this repository** (the list of what to adopt from 1.4 to 1.11) is done on every point; close it when Stijn says.
+5. **Launch:** 21 December 2026, 22:30 UTC, by the launch workflow. If it hasn't started by 22:45 UTC, start it by hand. It needs the organisation's `CLOUDFLARE_API_TOKEN`. Afterwards: delete `.github/workflows/launch.yml`, submit the sitemap in Search Console, add Prompts to status.eurth.org, tag 1.0.0 and write the release's section below.
 
 ### After launch
 

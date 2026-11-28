@@ -247,7 +247,7 @@
 
   <!-- The tool's own toolbar: Random first, the quickest way in. There is nothing to lose here, so it never asks. -->
   <div class="eu-row">
-    <RandomButton onrandom={another} guard={false} label="Another prompt" tip={theme ? `A prompt on ${themeName(theme).toLowerCase()}, drawn at random` : 'A prompt drawn at random'} />
+    <RandomButton onrandom={another} guard={false} what="prompt" label="Another prompt" tip={theme ? `A prompt on ${themeName(theme).toLowerCase()}, drawn at random` : 'A prompt drawn at random'} />
     <button type="button" class="eu-btn" onclick={copyPrompt}>
       <Line icon={copied ? lineConfirm : lineClipboard} />
       {copied ? 'Copied' : 'Copy prompt'}
