@@ -14,6 +14,13 @@ export const site = defineSite({
   description:
     'A free worldbuilding prompt every day: one question about your own nation, on politics, history, culture, economy, military, geography, daily life or characters. No account needed.',
   tagline: 'A worldbuilding prompt a day',
+  // What the About window says the tool does (HANDBOOK.md, Shell). The window itself says where
+  // work is kept, that nothing is stored and where ideas go: none of that is repeated here.
+  // There is no `keys`: the tool listens for no keys of its own.
+  about: [
+    'Prompts asks you one question a day about your own nation. Each states something as already true, such as a capital that moved two centuries ago, and leaves you to decide why, who paid and who still resents it. There are 366 in eight themes, one for every day of a leap year.',
+    'Everyone gets the same question on the same date, so answer on the Eurth forum and see what your neighbours made of it. If it is about a navy and you have no coast, "Another prompt" draws a different one, from one theme or all eight. Any prompt leaves as a picture, Markdown or wikitext.',
+  ],
   pages: [
     // Each page has an icon: on a phone the pages you're not on show only that.
     { href: '/', label: 'Today', icon: lineCalendar },
