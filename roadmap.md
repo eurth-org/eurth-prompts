@@ -59,6 +59,7 @@ A new session starts here. Read `CLAUDE.md` (the brief) first; the handbook in e
 
 ## Next
 
+- **The launch holds its own door (5 December 2026).** GitHub starts scheduled runs hours late, so `launch.yml` is now scheduled every half hour from noon on 20 December to noon on 22 December, and the suite's doorkeeper (`@eurth/style` 1.16.0) lets the first run that arrives hold the door and open it at 00:00 on the minute. Nothing to do by hand on the night. Still to do once: a rehearsal, `gh workflow run launch.yml -f rehearsal=+4`, which walks the whole path with a pretend door and deploys nothing.
 In order:
 
 1. **The accessibility check takes long** with 372 pages: `eurth-axe` reads every one in both themes (about 20 minutes in CI). The prompt pages differ only in their words, so ask Foundations for a way to check a sample of a set of like pages (a change to @eurth/style, not to this repository's workflows).
